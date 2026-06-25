@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#0f172a;
+}
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        -45deg,
+        #00d4ff,
+        #6c63ff,
+        #ff4d9d,
+        #00ff88
+    );
+    background-size:400% 400%;
+    animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+}
+
+.card{
+    width:380px;
+    padding:35px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    text-align:center;
+    color:white;
+
+    transition:0.4s;
+}
+
+.card h1{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-size:1rem;
+}
+
+input::placeholder{
+    color:#eee;
+}
+
+select option{
+    color:black;
+}
+
+button{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    background:white;
+    color:#333;
+
+    font-size:1rem;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.result-box{
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.1);
+}
+
+.result-box h2{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+@media(max-width:450px){
+
+    .card{
+        width:90%;
+        padding:25px;
+    }
+
+    .card h1{
+        font-size:1.6rem;
+    }
+}

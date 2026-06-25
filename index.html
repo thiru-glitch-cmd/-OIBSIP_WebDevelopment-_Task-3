@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>🌡️ Temperature Converter</h1>
+
+        <div class="input-group">
+            <input type="number" id="tempInput" placeholder="Enter Temperature">
+        </div>
+
+        <div class="input-group">
+            <select id="unit">
+                <option value="celsius">Celsius (°C)</option>
+                <option value="fahrenheit">Fahrenheit (°F)</option>
+                <option value="kelvin">Kelvin (K)</option>
+            </select>
+        </div>
+
+        <button onclick="convertTemp()">
+            Convert
+        </button>
+
+        <div class="result-box">
+            <h2 id="result">Result Here</h2>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function convertTemp() {
+
+    let temp = parseFloat(document.getElementById("tempInput").value);
+    let unit = document.getElementById("unit").value;
+    let result = document.getElementById("result");
+
+    if(isNaN(temp)){
+        result.innerHTML = "⚠️ Enter a valid temperature";
+        return;
+    }
+
+    let output = "";
+
+    if(unit === "celsius"){
+
+        let f = (temp * 9/5) + 32;
+        let k = temp + 273.15;
+
+        output = `
+        ${temp} °C <br>
+        ${f.toFixed(2)} °F <br>
+        ${k.toFixed(2)} K
+        `;
+
+    }else if(unit === "fahrenheit"){
+
+        let c = (temp - 32) * 5/9;
+        let k = c + 273.15;
+
+        output = `
+        ${temp} °F <br>
+        ${c.toFixed(2)} °C <br>
+        ${k.toFixed(2)} K
+        `;
+
+    }else{
+
+        let c = temp - 273.15;
+        let f = (c * 9/5) + 32;
+
+        output = `
+        ${temp} K <br>
+        ${c.toFixed(2)} °C <br>
+        ${f.toFixed(2)} °F
+        `;
+    }
+
+    result.innerHTML = output;
+
+    const card = document.querySelector(".card");
+
+    if(temp <= 0){
+        card.style.boxShadow = "0 0 40px #00d4ff";
+    }
+    else if(temp <= 30){
+        card.style.boxShadow = "0 0 40px #00ff88";
+    }
+    else{
+        card.style.boxShadow = "0 0 40px #ff4d4d";
+    }
+}
+</script>
+
+</body>
+</html>
