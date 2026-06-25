@@ -56,3 +56,5 @@ The completed application successfully provides a fluid and visually satisfying 
 - **Instant Conversions**: Instantly provides converted temperatures across Celsius, Fahrenheit, and Kelvin units.
 - **Dynamic Visual Cues**: The UI feels alive and responds to user inputs through color-coded status glows (hot/temperate/cold).
 - **High Responsiveness**: Works seamlessly across desktop and mobile browsers.
+
+## liveDemo : https://thiru-glitch-cmd.github.io/-OIBSIP_WebDevelopment-_Task-3/
